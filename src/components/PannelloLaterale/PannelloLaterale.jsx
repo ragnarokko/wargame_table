@@ -9,6 +9,7 @@ import SelettoreLayout from '../SelettoreLayout/SelettoreLayout';
 import CreazioneEsercito from '../CreazioneEsercito/CreazioneEsercito';
 import PulsanteAggiornaDati from '../CreazioneEsercito/PulsanteAggiornaDati';
 import Aiuto from '../Aiuto/Aiuto';
+import ChecklistFase from '../ChecklistFase/ChecklistFase';
 import Impostazioni from '../Impostazioni/Impostazioni';
 import LinkUtili from '../LinkUtili/LinkUtili';
 import Regole from '../Regole/Regole';
@@ -67,6 +68,7 @@ function PannelloLaterale({ righelloAttivo, onToggleRighello }) {
         <GestioneElementiScenici />
         <Aiuto />
         <Regole />
+        <ChecklistFase />
         <LinkUtili />
         <PulsanteAggiornaDati />
       </aside>

@@ -40,6 +40,7 @@ const SCORCIATOIE = [
   { tasti: 'I (sopra una basetta)', descrizione: 'Tiene aperto il popup dei dettagli anche togliendo il mouse e lo rende cliccabile: le abilità lunghe e di fazione compaiono per nome e si aprono a tendina. Si chiude premendo di nuovo I o Esc.' },
   { tasti: 'Doppio click su una basetta', descrizione: "Seleziona l'unità nell'elenco a sinistra: apre l'esercito e i dettagli e, se serve, scorre l'elenco fino a mostrarla." },
   { tasti: 'L', descrizione: 'Apre/chiude la finestrella dei dadi (D6): imposta il numero di dadi e clicca sul dado per lanciarli (compaiono tutti i risultati e la somma); con «Dettaglio» i risultati sono ordinati e c\'è la tabella valore / quanti uguali / quanti almeno / quanti sotto (passando il mouse sul valore la riga si evidenzia).' },
+  { tasti: 'P', descrizione: 'Apre/chiude la finestra "Checklist fase" (stesso effetto del pulsante omonimo nel menu laterale): scegli la fase di turno (Comando/Movimento/Tiro/Carica/Mischia, la stessa mostrata vicino a "Tocca a" sul tavolo, cambiabile anche da lì con ◀/▶) e, in due schede (giocatore di turno / non di turno), un promemoria di cosa si può fare, gli stratagemmi usabili ora e le abilità d\'esercito.' },
 ];
 
 // Tasto "Aiuto", diviso in due pulsanti sulla stessa riga: "Tasti" apre l'elenco completo delle scorciatoie

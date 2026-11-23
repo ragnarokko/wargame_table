@@ -92,6 +92,15 @@
   color: var(--colore-testo);
 }
 
+.valoreFase {
+  min-width: 64px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--colore-testo);
+}
+
 .giocatoreBtn {
   display: inline-flex;
   align-items: center;

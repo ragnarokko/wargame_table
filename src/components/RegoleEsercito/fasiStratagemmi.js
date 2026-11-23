@@ -1,16 +1,9 @@
 // Fasi e turni degli stratagemmi (colonne `fase` e `turno` di stratagemmi.csv, in inglese): servono al filtro per
-// fase in cima al gruppo Stratagemmi e ai simboli accanto al nome di ogni stratagemma.
-
-export const FASI = [
-  { id: 'command', nome: 'Comando', simbolo: '📣' },
-  { id: 'movement', nome: 'Movimento', simbolo: '🏃' },
-  { id: 'shooting', nome: 'Tiro', simbolo: '🎯' },
-  { id: 'charge', nome: 'Carica', simbolo: '⚡' },
-  { id: 'fight', nome: 'Mischia', simbolo: '⚔️' },
-];
-
-// "Any phase": vale in tutte le fasi.
-export const FASE_QUALSIASI = { id: 'any', nome: 'Qualsiasi fase', simbolo: '✱' };
+// fase in cima al gruppo Stratagemmi e ai simboli accanto al nome di ogni stratagemma. FASI/FASE_QUALSIASI sono
+// condivise con l'indicatore "Fase" del tavolo (IndicatoriTavolo) e la Checklist fase, quindi vivono in
+// src/config/fasiGioco.js; qui sono solo ri-esportate per non toccare gli import già in giro.
+import { FASI, FASE_QUALSIASI } from '../../config/fasiGioco';
+export { FASI, FASE_QUALSIASI };
 
 const FASE_PER_ID = new Map([...FASI, FASE_QUALSIASI].map((f) => [f.id, f]));
 
@@ -37,4 +30,13 @@ export function tipoTurno(testo) {
   if (/^opponent/i.test(t)) return 'avversario';
   if (/^either/i.test(t)) return 'qualsiasi';
   return null;
+}
+
+// Lo stratagemma si può usare nel turno indicato? `turnoProprio` = true se è il turno dell'esercito a cui
+// appartiene lo stratagemma, false se è il turno dell'avversario. "Either player's turn" o testo non
+// riconosciuto vale sempre.
+export function valeInTurno(stratagemma, turnoProprio) {
+  const tipo = tipoTurno(stratagemma.turno);
+  if (!tipo || tipo === 'qualsiasi') return true;
+  return tipo === 'proprio' ? turnoProprio : !turnoProprio;
 }

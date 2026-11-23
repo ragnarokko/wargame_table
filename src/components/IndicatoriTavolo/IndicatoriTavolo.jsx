@@ -1,3 +1,4 @@
+import { FASI } from '../../config/fasiGioco';
 import { useIndicatori } from '../../contexts/IndicatoriContext';
 import PulsanteDistrutti from '../Distrutti/PulsanteDistrutti';
 import styles from './IndicatoriTavolo.module.css';
@@ -52,6 +53,31 @@ function GiocatoreAttivo() {
   );
 }
 
+// Fase di turno in corso (Comando/Movimento/Tiro/Carica/Mischia): manuale con ◀/▶, indipendente dal tracker
+// di partita (che non modella le fasi). Vicino al Turno/Tocca a perché la legge anche la Checklist fase
+// (tasto P), che filtra gli stratagemmi/promemoria in base a questo valore.
+function Fase() {
+  const { indicatori, avanzaFase, indietroFase } = useIndicatori();
+  const corrente = FASI.find((f) => f.id === indicatori.fase.valore) ?? FASI[0];
+
+  return (
+    <div className={styles.indicatore}>
+      <span className={styles.titolo}>{indicatori.fase.titolo}</span>
+      <div className={styles.stepper}>
+        <button type="button" className={styles.stepBtn} onClick={indietroFase} title="Fase precedente">
+          ‹
+        </button>
+        <span className={styles.valoreFase} title={corrente.nome}>
+          <span aria-hidden="true">{corrente.simbolo}</span> {corrente.nome}
+        </span>
+        <button type="button" className={styles.stepBtn} onClick={avanzaFase} title="Fase successiva">
+          ›
+        </button>
+      </div>
+    </div>
+  );
+}
+
 // Pulsante che apre i riquadri dei modelli distrutti di Blu e Rosso (vedi Distrutti/).
 function Distrutti() {
   return (
@@ -62,7 +88,7 @@ function Distrutti() {
   );
 }
 
-// Riga di indicatori in alto nell'area di staging: CP Blu + un extra a sinistra, Turno e
+// Riga di indicatori in alto nell'area di staging: CP Blu + un extra a sinistra, Turno/Fase/
 // giocatore attivo al centro, un extra + CP Rosso a destra (vedi IndicatoriContext per il significato delle
 // chiavi). Renderizzata come ultimo figlio di .campoGioco (dopo .livelloInterattivo, vedi
 // AreaLavoro) così i suoi pulsanti restano sempre cliccabili sopra l'overlay di selezione
@@ -77,6 +103,7 @@ function IndicatoriTavolo() {
       </div>
       <div className={styles.centro}>
         <Indicatore chiave="turno" soloLettura />
+        <Fase />
         <GiocatoreAttivo />
         <Distrutti />
       </div>
