@@ -128,14 +128,17 @@ export function TavoloStateProvider({ children }) {
     );
   }, []);
 
-  // Cambio di turno o di round (evento del tracker): restano solo gli stati persistenti (Shock).
+  // Cambio di turno o di round (evento del tracker): restano solo gli stati persistenti (Shock) e il ka'tah
+  // (Adeptus Custodes, non persistente per regola: l'unità torna "Pronta" a ogni fase Comando) si azzera.
   useEffect(() => {
     const onCambioTurno = () => {
       const persistente = (id) => statoUnita(id)?.persistente;
       setIstanze((prev) =>
-        prev.map((ist) =>
-          ist.stati?.some((s) => !persistente(s)) ? { ...ist, stati: ist.stati.filter(persistente) } : ist,
-        ),
+        prev.map((ist) => {
+          const toccaStati = ist.stati?.some((s) => !persistente(s));
+          if (!toccaStati && !ist.katah) return ist;
+          return { ...ist, stati: toccaStati ? ist.stati.filter(persistente) : ist.stati, katah: null };
+        }),
       );
     };
     window.addEventListener(EVENTO_CAMBIO_TURNO, onCambioTurno);
@@ -146,6 +149,12 @@ export function TavoloStateProvider({ children }) {
     setIstanze((prev) =>
       prev.map((ist) => (templateIds.includes(ist.templateId) && ist.stati?.length ? { ...ist, stati: [] } : ist)),
     );
+  }, []);
+
+  // Ka'tah dell'unità (solo Adeptus Custodes, vedi config/katahCustodes.js): si applica a tutte le istanze dei
+  // template indicati, come impostaStatoUnita ma a valore singolo. null = nessun ka'tah scelto ("Pronta").
+  const impostaKatahUnita = useCallback((templateIds, katah) => {
+    setIstanze((prev) => prev.map((ist) => (templateIds.includes(ist.templateId) ? { ...ist, katah } : ist)));
   }, []);
 
   const rimuoviIstanza = useCallback((id) => {
@@ -212,6 +221,7 @@ export function TavoloStateProvider({ children }) {
       impostaMortaIstanze,
       impostaStatoUnita,
       azzeraStatiUnita,
+      impostaKatahUnita,
       rimuoviIstanza,
       rimuoviIstanze,
       rimuoviIstanzePerTemplate,
@@ -233,6 +243,7 @@ export function TavoloStateProvider({ children }) {
       impostaMortaIstanze,
       impostaStatoUnita,
       azzeraStatiUnita,
+      impostaKatahUnita,
       rimuoviIstanza,
       rimuoviIstanze,
       rimuoviIstanzePerTemplate,

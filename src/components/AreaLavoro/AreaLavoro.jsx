@@ -11,10 +11,12 @@ import ElementoScenico from '../ElementoScenico/ElementoScenico';
 import StrumentoRighello from '../StrumentoRighello/StrumentoRighello';
 import MisuraBordi from '../StrumentoRighello/MisuraBordi';
 import MisuraRapida from '../StrumentoRighello/MisuraRapida';
+import CoordinateMouse from '../StrumentoRighello/CoordinateMouse';
 import SelezioneMultipla from '../SelezioneMultipla/SelezioneMultipla';
 import IndicatoriTavolo from '../IndicatoriTavolo/IndicatoriTavolo';
 import MenuContestuale from '../MenuContestuale/MenuContestuale';
 import TokenStati from '../MenuContestuale/TokenStati';
+import TokenKatah from '../MenuContestuale/TokenKatah';
 import styles from './AreaLavoro.module.css';
 
 const INCREMENTO_ROTAZIONE_AREA = 90;
@@ -306,6 +308,7 @@ function AreaLavoro({ righelloAttivo }) {
               );
             })}
             <TokenStati rotazioneArea={rotazioneArea} />
+            <TokenKatah rotazioneArea={rotazioneArea} />
             <StrumentoRighello
               containerRef={containerRef}
               attivo={righelloAttivo}
@@ -321,6 +324,8 @@ function AreaLavoro({ righelloAttivo }) {
       </div>
 
       {menu && <MenuContestuale {...menu} onChiudi={chiudiMenu} />}
+
+      <CoordinateMouse containerRef={containerRef} rotazioneArea={rotazioneArea} zoom={zoom} />
 
       <div className={styles.strumenti}>
         <button

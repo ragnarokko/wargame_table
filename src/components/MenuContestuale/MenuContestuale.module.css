@@ -117,3 +117,44 @@
   border-radius: 0 0 4px 4px;
   padding-top: 7px;
 }
+
+/* Voci del sottomenu Ka'tah (MenuContestuale): nome sopra, breve descrizione (quando/effetto) sotto. */
+.rigaKatah {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+
+.nomeKatah {
+  font-weight: 600;
+}
+
+.descrizioneKatah {
+  padding-left: 12px;
+  color: var(--colore-testo-secondario);
+  font-size: 10px;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+/* Token "radiato" del Martial Ka'tah (TokenKatah): sopra il token di stato, al centro dei modelli dell'unità. */
+.tokenKatahPosizione {
+  position: absolute;
+  z-index: 61;
+  pointer-events: none;
+}
+
+.tokenKatah {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid #9a6a00;
+  border-radius: 999px;
+  background: radial-gradient(circle, #fff3c4, #f6c343 70%, #c98a0e);
+  color: #3a2300;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
