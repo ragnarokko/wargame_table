@@ -11,7 +11,6 @@ import ElementoScenico from '../ElementoScenico/ElementoScenico';
 import StrumentoRighello from '../StrumentoRighello/StrumentoRighello';
 import MisuraBordi from '../StrumentoRighello/MisuraBordi';
 import MisuraRapida from '../StrumentoRighello/MisuraRapida';
-import CoordinateMouse from '../StrumentoRighello/CoordinateMouse';
 import SelezioneMultipla from '../SelezioneMultipla/SelezioneMultipla';
 import IndicatoriTavolo from '../IndicatoriTavolo/IndicatoriTavolo';
 import MenuContestuale from '../MenuContestuale/MenuContestuale';
@@ -324,8 +323,6 @@ function AreaLavoro({ righelloAttivo }) {
       </div>
 
       {menu && <MenuContestuale {...menu} onChiudi={chiudiMenu} />}
-
-      <CoordinateMouse containerRef={containerRef} rotazioneArea={rotazioneArea} zoom={zoom} />
 
       <div className={styles.strumenti}>
         <button
