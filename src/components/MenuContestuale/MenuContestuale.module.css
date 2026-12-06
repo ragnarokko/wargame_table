@@ -157,4 +157,12 @@
   letter-spacing: 0.02em;
   white-space: nowrap;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  /* Il contenitore (.tokenKatahPosizione) ha pointer-events:none: solo il token stesso è trascinabile. */
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+.tokenKatah:active {
+  cursor: grabbing;
 }

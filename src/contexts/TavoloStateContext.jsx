@@ -157,6 +157,22 @@ export function TavoloStateProvider({ children }) {
     setIstanze((prev) => prev.map((ist) => (templateIds.includes(ist.templateId) ? { ...ist, katah } : ist)));
   }, []);
 
+  // Token "radiato" del Ka'tah (TokenKatah): nascosto (eliminato a vista, resta "Pronta"/il ka'tah scelto
+  // sotto, ma non si disegna) e offsetToken (spostamento in px, nel sistema non ruotato, rispetto alla
+  // posizione di default al centro dei modelli) si applicano a tutte le istanze dell'unità, come il ka'tah
+  // stesso, ma non si azzerano al cambio turno: sono una preferenza visiva, non stato di gioco.
+  const impostaTokenKatahNascosto = useCallback((templateIds, nascosto) => {
+    setIstanze((prev) =>
+      prev.map((ist) => (templateIds.includes(ist.templateId) ? { ...ist, tokenKatahNascosto: nascosto } : ist)),
+    );
+  }, []);
+
+  const impostaOffsetTokenKatah = useCallback((templateIds, offsetToken) => {
+    setIstanze((prev) =>
+      prev.map((ist) => (templateIds.includes(ist.templateId) ? { ...ist, offsetToken } : ist)),
+    );
+  }, []);
+
   const rimuoviIstanza = useCallback((id) => {
     setIstanze((prev) => prev.filter((ist) => ist.id !== id));
   }, []);
@@ -222,6 +238,8 @@ export function TavoloStateProvider({ children }) {
       impostaStatoUnita,
       azzeraStatiUnita,
       impostaKatahUnita,
+      impostaTokenKatahNascosto,
+      impostaOffsetTokenKatah,
       rimuoviIstanza,
       rimuoviIstanze,
       rimuoviIstanzePerTemplate,
@@ -244,6 +262,8 @@ export function TavoloStateProvider({ children }) {
       impostaStatoUnita,
       azzeraStatiUnita,
       impostaKatahUnita,
+      impostaTokenKatahNascosto,
+      impostaOffsetTokenKatah,
       rimuoviIstanza,
       rimuoviIstanze,
       rimuoviIstanzePerTemplate,

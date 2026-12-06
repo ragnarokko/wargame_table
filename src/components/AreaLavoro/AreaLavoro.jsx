@@ -308,7 +308,7 @@ function AreaLavoro({ righelloAttivo }) {
               );
             })}
             <TokenStati rotazioneArea={rotazioneArea} />
-            <TokenKatah rotazioneArea={rotazioneArea} />
+            <TokenKatah rotazioneArea={rotazioneArea} containerRef={containerRef} zoom={zoom} />
             <StrumentoRighello
               containerRef={containerRef}
               attivo={righelloAttivo}

@@ -19,7 +19,8 @@ const LARGHEZZA_SOTTOMENU_KATAH_PX = 250;
 // config/katahCustodes.js), mostrato sul campo da TokenKatah. Montato su document.body, perché l'area di
 // lavoro è ruotata e zoomata (un elemento `fixed` lì dentro ne seguirebbe la trasformazione).
 function MenuContestuale({ x, y, istanzaId, onChiudi }) {
-  const { istanze, impostaStatoUnita, azzeraStatiUnita, impostaKatahUnita } = useTavoloState();
+  const { istanze, impostaStatoUnita, azzeraStatiUnita, impostaKatahUnita, impostaTokenKatahNascosto } =
+    useTavoloState();
   const { basette } = useLibreria();
   const menuRef = useRef(null);
   const [posizione, setPosizione] = useState({ x, y });
@@ -52,6 +53,10 @@ function MenuContestuale({ x, y, istanzaId, onChiudi }) {
   const katahAttuale = (katah) =>
     templateIds.length > 0 &&
     templateIds.every((id) => istanze.some((i) => i.templateId === id && (i.katah ?? null) === katah));
+  // Il token "radiato" è nascosto a vista (si rimette mostrandolo da qui) se tutte le unità interessate lo sono.
+  const tokenNascosto =
+    templateIds.length > 0 &&
+    templateIds.every((id) => istanze.some((i) => i.templateId === id && i.tokenKatahNascosto));
 
   // Tiene il menu dentro la finestra e decide da che lato aprire il sottomenu.
   useLayoutEffect(() => {
@@ -212,6 +217,19 @@ function MenuContestuale({ x, y, istanzaId, onChiudi }) {
                   </button>
                 );
               })}
+              <button
+                type="button"
+                role="menuitemcheckbox"
+                aria-checked={tokenNascosto}
+                className={`${styles.riga} ${styles.separata}`}
+                onClick={() => {
+                  impostaTokenKatahNascosto(templateIds, !tokenNascosto);
+                  onChiudi();
+                }}
+              >
+                <span className={styles.spunta} />
+                <span>{tokenNascosto ? 'Mostra token sul campo' : 'Nascondi token sul campo'}</span>
+              </button>
             </div>
           )}
         </div>
