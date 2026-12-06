@@ -118,11 +118,19 @@
   padding-top: 7px;
 }
 
+/* I sei ka'tah (MenuContestuale) su 3 colonne, altrimenti non ci stanno tutti in verticale. */
+.grigliaKatah {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px 6px;
+}
+
 /* Voci del sottomenu Ka'tah (MenuContestuale): nome sopra, breve descrizione (quando/effetto) sotto. */
 .rigaKatah {
   flex-direction: column;
   align-items: flex-start;
   gap: 1px;
+  height: 100%;
 }
 
 .nomeKatah {

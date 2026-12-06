@@ -9,8 +9,8 @@ import { selezioneAttuale } from '../../utils/selezioneEventi';
 import styles from './MenuContestuale.module.css';
 
 const LARGHEZZA_SOTTOMENU_PX = 170;
-// Il sottomenu Ka'tah ha anche una breve descrizione sotto ogni nome: gli serve più spazio dello Stato.
-const LARGHEZZA_SOTTOMENU_KATAH_PX = 250;
+// I sei ka'tah sono su 3 colonne (altrimenti non ci stanno tutti in verticale): gli serve più spazio dello Stato.
+const LARGHEZZA_SOTTOMENU_KATAH_PX = 560;
 
 // Menu del tasto destro su una basetta (vedi AreaLavoro). Agisce sull'unità cliccata o, se la basetta fa parte
 // della selezione corrente, su tutte le unità selezionate. Prima riga: "Stato", che mette o toglie i token di
@@ -193,30 +193,32 @@ function MenuContestuale({ x, y, istanzaId, onChiudi }) {
                 <span className={styles.spunta}>{katahAttuale(null) ? '✓' : ''}</span>
                 <span>Pronta (nessun ka'tah)</span>
               </button>
-              {KATAH_CUSTODES.map((k) => {
-                const acceso = katahAttuale(k.id);
-                return (
-                  <button
-                    key={k.id}
-                    type="button"
-                    role="menuitemradio"
-                    aria-checked={acceso}
-                    className={`${styles.riga} ${styles.rigaKatah}`}
-                    onClick={() => {
-                      impostaKatahUnita(templateIds, k.id);
-                      onChiudi();
-                    }}
-                  >
-                    <span>
-                      <span className={styles.spunta}>{acceso ? '✓' : ''}</span>
-                      <span className={styles.nomeKatah}>{k.nome}</span>
-                    </span>
-                    <span className={styles.descrizioneKatah}>
-                      {k.quando}: {k.effetto}
-                    </span>
-                  </button>
-                );
-              })}
+              <div className={styles.grigliaKatah}>
+                {KATAH_CUSTODES.map((k) => {
+                  const acceso = katahAttuale(k.id);
+                  return (
+                    <button
+                      key={k.id}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={acceso}
+                      className={`${styles.riga} ${styles.rigaKatah}`}
+                      onClick={() => {
+                        impostaKatahUnita(templateIds, k.id);
+                        onChiudi();
+                      }}
+                    >
+                      <span>
+                        <span className={styles.spunta}>{acceso ? '✓' : ''}</span>
+                        <span className={styles.nomeKatah}>{k.nome}</span>
+                      </span>
+                      <span className={styles.descrizioneKatah}>
+                        {k.quando}: {k.effetto}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
               <button
                 type="button"
                 role="menuitemcheckbox"
